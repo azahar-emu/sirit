@@ -871,6 +871,12 @@ public:
 
     /// Result is the linear blend of x and y i.e x * (1 - a) + y * a
     Id OpFMix(Id result_type, Id x, Id y, Id a);
+	
+	/// Delimits the start of a critical section of the Fragment shader.
+	void OpBeginInvocationInterlockEXT();
+
+	/// Delimits the end of a critical section of the Fragment shader.
+	void OpEndInvocationInterlockEXT();
 
     // Derivatives
 

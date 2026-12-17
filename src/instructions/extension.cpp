@@ -77,4 +77,14 @@ DEFINE_BINARY(OpCross, GLSLstd450Cross)
 DEFINE_UNARY(OpLength, GLSLstd450Length)
 DEFINE_TRINARY(OpFMix, GLSLstd450FMix)
 
+void Module::OpBeginInvocationInterlockEXT() {
+    code->Reserve(1);
+    *code << spv::Op::OpBeginInvocationInterlockEXT << EndOp{};
+}
+
+void Module::OpEndInvocationInterlockEXT() {
+    code->Reserve(1);
+    *code << spv::Op::OpEndInvocationInterlockEXT << EndOp{};
+}
+
 } // namespace Sirit
