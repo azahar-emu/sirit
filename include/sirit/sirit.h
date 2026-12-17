@@ -803,6 +803,10 @@ public:
     /// integers.
     Id OpSMin(Id result_type, Id x, Id y);
 
+    /// Result is y if y < x, either x or y if both x and y are zeros, otherwise x. If one operand
+    /// is a NaN, the other operand is the result. If both operands are NaN, the result is a NaN.
+    Id OpNMin(Id result_type, Id x, Id y);
+
     /// Result is y if x < y; otherwise result is x. Which operand is the result is undefined if one
     /// of the operands is a NaN.
     Id OpFMax(Id result_type, Id x, Id y);
@@ -815,6 +819,10 @@ public:
     /// integers.
     Id OpSMax(Id result_type, Id x, Id y);
 
+    /// Result is y if x < y, either x or y if both x and y are zeros, otherwise x. If one operand
+    /// is a NaN, the other operand is the result. If both operands are NaN, the result is a NaN.
+    Id OpNMax(Id result_type, Id x, Id y);
+
     /// Result is min(max(x, minVal), maxVal). Result is undefined if minVal > maxVal.The semantics
     /// used by min() and max() are those of FMin and FMax.
     Id OpFClamp(Id result_type, Id x, Id min_val, Id max_val);
@@ -826,6 +834,10 @@ public:
     /// Result is min(max(x, minVal), maxVal), where x, minVal and maxVal are interpreted as signed
     /// integers. Result is undefined if minVal > maxVal.
     Id OpSClamp(Id result_type, Id x, Id min_val, Id max_val);
+
+    /// Result is min(max(x, minVal), maxVal). The resulting value is poison if minVal > maxVal. The
+    /// semantics used by min() and max() are those of NMin and NMax.
+    Id OpNClamp(Id result_type, Id x, Id min_val, Id max_val);
 
     /// Computes a * b + c.
     Id OpFma(Id result_type, Id a, Id b, Id c);
